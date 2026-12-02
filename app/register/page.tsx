@@ -153,7 +153,7 @@ export default function ReaderRegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F5FC] flex flex-col justify-between py-8 px-4 sm:px-6 lg:px-8 relative selection:bg-violet-700 selection:text-white">
+    <div className="min-h-screen bg-[#F7F5FC] flex flex-col justify-between py-4 sm:py-8 px-3 sm:px-6 lg:px-8 relative selection:bg-violet-700 selection:text-white">
       {/* Floating Success Notification */}
       {successInfo && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 w-full max-w-md px-4 animate-in slide-in-from-top-4 duration-300">
@@ -173,10 +173,10 @@ export default function ReaderRegisterPage() {
       )}
 
       {/* Main Container */}
-      <main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 w-full">
+      <main className="flex-1 flex flex-col items-center justify-center p-1 sm:p-6 lg:p-8 w-full">
         <div className="w-full max-w-xl my-auto">
           {/* Institutional Brand Header */}
-          <div className="text-center mb-6">
+          <div className="text-center mb-5 sm:mb-6">
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 group focus:outline-none mb-3"
@@ -198,12 +198,7 @@ export default function ReaderRegisterPage() {
               </div>
             </Link>
 
-            {/* Prominent Welcome Text */}
-            <div className="mb-3 p-2.5 rounded-lg bg-violet-50 border border-violet-100 text-violet-900 text-xs sm:text-sm font-bold">
-              Lənkəran Dövlət Peşə Təhsil Mərkəzinin elektron kitabxanasına xoş gəlmisiniz
-            </div>
-
-            <h1 className="text-2xl font-extrabold text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 tracking-tight">
               Oxucu Qeydiyyatı
             </h1>
             <p className="mt-1 text-xs sm:text-sm text-slate-500">
@@ -212,7 +207,7 @@ export default function ReaderRegisterPage() {
           </div>
 
           {/* Registration Card */}
-          <div className="bg-white rounded-xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-5 sm:p-8 relative">
+          <div className="bg-white rounded-xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-4 sm:p-8 relative">
             {/* Error Banner */}
             {errorMessage && (
               <div className="mb-6 p-3.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2.5 animate-in fade-in duration-200">
@@ -349,7 +344,7 @@ export default function ReaderRegisterPage() {
                 <label className="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2">
                   İstifadəçi kateqoriyası <span className="text-rose-500">*</span>
                 </label>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 xs:grid-cols-2 gap-2.5 sm:gap-3">
                   <button
                     type="button"
                     onClick={() => setCategory("Tələbə")}

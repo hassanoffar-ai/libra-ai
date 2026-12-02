@@ -109,20 +109,20 @@ function ReaderCatalogContent() {
   return (
     <div className="min-h-screen bg-[#F7F5FC] flex flex-col selection:bg-violet-700 selection:text-white">
       {/* Top Header - Reader Navigation */}
-      <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-4 sm:px-8 flex items-center justify-between">
-        <div className="flex items-center gap-3 sm:gap-4">
+      <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-3 sm:px-8 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 sm:gap-4 min-w-0">
           <Link
             href="/reader"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors flex-shrink-0"
           >
             <ArrowLeft className="w-4 h-4" />
             <span className="hidden xs:inline">Şəxsi Kabinet</span>
           </Link>
 
-          <div className="h-5 w-px bg-slate-200" />
+          <div className="h-5 w-px bg-slate-200 hidden sm:block" />
 
-          <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-white p-1 border border-violet-200 shadow-xs flex items-center justify-center overflow-hidden">
+          <div className="flex items-center gap-2 sm:gap-2.5 min-w-0">
+            <div className="w-9 h-9 rounded-xl bg-white p-1 border border-violet-200 shadow-xs flex items-center justify-center overflow-hidden flex-shrink-0">
               <Image
                 src="/ldptm-logo.png"
                 alt="LDPTM Logo"
@@ -132,18 +132,18 @@ function ReaderCatalogContent() {
                 priority
               />
             </div>
-            <div>
-              <span className="text-sm font-bold text-slate-900 leading-tight block">
+            <div className="min-w-0">
+              <span className="text-xs sm:text-sm font-bold text-slate-900 leading-tight block truncate">
                 LDPTM elektron kitabxanası
               </span>
-              <span className="text-[10px] text-violet-700 font-semibold leading-none">
+              <span className="text-[10px] text-violet-700 font-semibold leading-none block truncate">
                 Oxucu Kitab Axtarışı
               </span>
             </div>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <div className="hidden sm:flex flex-col text-right">
             <span className="text-xs font-bold text-slate-800">
               {profile?.firstName} {profile?.lastName}

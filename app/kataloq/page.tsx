@@ -149,7 +149,7 @@ export default function KataloqPage() {
                 value={mainQuery}
                 onChange={(e) => setMainQuery(e.target.value)}
                 placeholder="Kitab adı, müəllif, ixtisas və ya açar söz daxil edin..."
-                className="w-full pl-12 pr-28 py-3 text-xs sm:text-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-white placeholder-violet-200/60 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:bg-white/20 transition-all shadow-inner"
+                className="w-full pl-11 pr-14 sm:pr-28 py-3 text-xs sm:text-sm bg-white/10 backdrop-blur-md border border-white/20 rounded-lg text-white placeholder-violet-200/60 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:bg-white/20 transition-all shadow-inner"
               />
               <button
                 onClick={() => setIsAdvancedOpen(!isAdvancedOpen)}

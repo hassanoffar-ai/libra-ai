@@ -43,19 +43,11 @@ export function middleware(request: NextRequest) {
     }
   }
 
-  // 2. Admin Login Routes (/admin, /admin/login, /auth/admin)
-  if (
-    pathname === "/admin" ||
-    pathname === "/admin/login" ||
-    pathname === "/auth/admin"
-  ) {
+  // 2. Admin Login Route (STRICTLY /admin only)
+  if (pathname === "/admin") {
     if (isAuthenticatedAdmin) {
       // Already logged in as Admin -> go straight to dashboard
       return NextResponse.redirect(new URL("/dashboard", request.url));
-    }
-    if (pathname === "/admin/login" || pathname === "/auth/admin") {
-      // Normalize to /admin
-      return NextResponse.redirect(new URL("/admin", request.url));
     }
     // Allow /admin to render cleanly; NEVER redirect to /portal!
     return NextResponse.next();
@@ -101,9 +93,6 @@ export const config = {
     "/rezervasiyalar",
     "/rezervasiyalar/:path*",
     "/admin",
-    "/admin/:path*",
-    "/auth/admin",
-    "/auth/admin/:path*",
     "/portal",
     "/portal/:path*",
     "/reader",

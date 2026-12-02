@@ -206,24 +206,24 @@ function ReaderPortalContent() {
   return (
     <div className="min-h-screen bg-[#F7F5FC] flex flex-col selection:bg-violet-700 selection:text-white">
       {/* Top Navigation - Reader Portal Header */}
-      <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-4 sm:px-8 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-white border border-[#E4E0F0] p-1 flex items-center justify-center shadow-xs">
+      <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-3 sm:px-8 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+          <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white border border-[#E4E0F0] p-1 flex items-center justify-center shadow-xs flex-shrink-0">
             <img
               src="/ldptm-logo.png"
               alt="LDPTM Loqo"
               className="w-full h-full object-contain"
             />
           </div>
-          <div>
-            <span className="text-base font-bold text-slate-900 leading-none block">
+          <div className="min-w-0">
+            <span className="text-sm sm:text-base font-bold text-slate-900 leading-none block truncate">
               LDPTM elektron kitabxanası
             </span>
-            <span className="text-[11px] text-violet-700 font-medium leading-tight">Oxucu Şəxsi Portalı</span>
+            <span className="text-[10px] sm:text-[11px] text-violet-700 font-medium leading-tight block truncate">Oxucu Şəxsi Portalı</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <div className="hidden sm:flex flex-col text-right">
             <span className="text-xs font-bold text-slate-800">{fullName}</span>
             <span className="text-[10px] text-violet-700 font-semibold font-mono">
@@ -233,7 +233,7 @@ function ReaderPortalContent() {
           {/* Isolated Reader Logout (Requirement 1) */}
           <button
             onClick={handleLogout}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 border border-rose-200 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
             <span className="hidden xs:inline">Çıxış</span>
@@ -242,14 +242,14 @@ function ReaderPortalContent() {
       </header>
 
       {/* Main Body */}
-      <main className="flex-1 max-w-6xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+      <main className="flex-1 max-w-6xl w-full mx-auto p-3 sm:p-6 lg:p-8 space-y-5 sm:space-y-6">
         {/* Pending Approval Notice Banner */}
         {isPending && (
           <div className="p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200/90 text-amber-950 text-xs sm:text-sm flex items-start gap-3.5 shadow-sm animate-in fade-in duration-200">
             <div className="w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-700 flex-shrink-0 mt-0.5">
               <Clock className="w-5 h-5" />
             </div>
-            <div className="flex-1">
+            <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-1">
                 <span className="font-bold text-sm text-amber-950">Hesabınız ilkin təsdiq gözləyir</span>
                 <span className="px-2 py-0.5 rounded-md bg-amber-200/70 text-amber-900 text-[10px] font-bold">
@@ -264,17 +264,17 @@ function ReaderPortalContent() {
         )}
 
         {/* Reader Profile Card */}
-        <div className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-6 sm:p-8 relative overflow-hidden">
+        <div className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-4 sm:p-8 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-violet-50 via-purple-50/40 to-transparent rounded-bl-full pointer-events-none -z-0" />
 
-          <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-6">
-            <div className="flex items-start gap-4 sm:gap-5 flex-1">
-              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-[#2E1065] to-violet-700 text-white flex items-center justify-center font-black text-xl sm:text-2xl shadow-md ring-4 ring-violet-50 flex-shrink-0">
+          <div className="relative z-10 flex flex-col md:flex-row md:items-start justify-between gap-5 sm:gap-6">
+            <div className="flex flex-col sm:flex-row items-start gap-4 sm:gap-5 flex-1 min-w-0">
+              <div className="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-[#2E1065] to-violet-700 text-white flex items-center justify-center font-black text-lg sm:text-2xl shadow-md ring-4 ring-violet-50 flex-shrink-0">
                 {reader.firstName?.[0] || "O"}
                 {reader.lastName?.[0] || "X"}
               </div>
 
-              <div className="space-y-3 flex-1">
+              <div className="space-y-3 flex-1 min-w-0 w-full">
                 <div>
                   <div className="flex flex-wrap items-center gap-2 mb-1.5">
                     {/* Role / Category Badge */}
@@ -311,30 +311,30 @@ function ReaderPortalContent() {
                     </span>
                   </div>
 
-                  <h1 className="text-xl sm:text-2xl font-black text-slate-900 tracking-tight">
+                  <h1 className="text-lg sm:text-2xl font-black text-slate-900 tracking-tight break-words">
                     Xoş gəlmisiniz, {fullName}
                   </h1>
                 </div>
 
                 {/* Structured Profile Fields: Ad, Soyad, Bilet №, Qrup/Şöbə, E-poçt */}
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 text-xs">
-                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0]">
+                <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-3 border-t border-slate-100 text-xs">
+                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0] min-w-0">
                     <span className="text-slate-400 block text-[11px] font-medium">Oxucu Bileti:</span>
                     <span className="font-bold text-violet-800 text-sm font-mono">{ticketNumber}</span>
                   </div>
-                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0]">
+                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0] min-w-0">
                     <span className="text-slate-400 block text-[11px] font-medium">Qrup / Şöbə:</span>
                     <span className="font-bold text-slate-800 text-xs truncate block" title={department}>
                       {department || "—"}
                     </span>
                   </div>
-                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0]">
+                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0] min-w-0">
                     <span className="text-slate-400 block text-[11px] font-medium">Telefon:</span>
                     <span className="font-bold text-slate-800 text-xs truncate block">
                       {reader.phone || readerRecord?.phone || "—"}
                     </span>
                   </div>
-                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0]">
+                  <div className="bg-[#F7F5FC] rounded-xl p-2.5 border border-[#E4E0F0] min-w-0">
                     <span className="text-slate-400 block text-[11px] font-medium">E-poçt ünvanı:</span>
                     <span className="font-medium text-slate-700 text-xs truncate block" title={reader.email}>
                       {reader.email || "—"}
@@ -345,10 +345,10 @@ function ReaderPortalContent() {
             </div>
 
             {/* Quick Action Button -> Links to /portal/kataloq (Requirement 3) */}
-            <div className="flex flex-wrap gap-2.5 flex-shrink-0">
+            <div className="flex flex-wrap gap-2.5 flex-shrink-0 w-full md:w-auto">
               <Link
                 href="/portal/kataloq"
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-violet-700 hover:bg-violet-800 shadow-sm shadow-violet-900/20 transition-all cursor-pointer"
+                className="w-full md:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-white bg-violet-700 hover:bg-violet-800 shadow-sm shadow-violet-900/20 transition-all cursor-pointer"
               >
                 <Search className="w-4 h-4" />
                 <span>Kitab Fondunu Axtar</span>
@@ -557,7 +557,7 @@ function ReaderPortalContent() {
         </div>
 
         {/* ================= REAL-TIME E-LIBRARY DIGITAL RESOURCES SECTION ================= */}
-        <div id="elektron-kitabxana" className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-6 sm:p-8 space-y-5">
+        <div id="elektron-kitabxana" className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-4 sm:p-8 space-y-5">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
             <div>
               <div className="flex items-center gap-2">
@@ -649,7 +649,7 @@ function ReaderPortalContent() {
                       )}
                     </div>
 
-                    <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+                    <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
                       <button
                         onClick={() => setPreviewResource(res)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-700 font-semibold text-xs transition-colors cursor-pointer"
@@ -675,7 +675,7 @@ function ReaderPortalContent() {
         </div>
 
         {/* My Borrowed Books Section */}
-        <div className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-6 sm:p-8">
+        <div className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-4 sm:p-8">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900">Məndə Olan Kitablar</h2>
@@ -742,7 +742,7 @@ function ReaderPortalContent() {
         </div>
 
         {/* Reservation History Section */}
-        <div className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-6 sm:p-8">
+        <div className="bg-white rounded-3xl border border-[#E4E0F0] border-t-2 border-violet-800 shadow-sm p-4 sm:p-8">
           <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">

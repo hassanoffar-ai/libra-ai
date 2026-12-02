@@ -333,8 +333,8 @@ function VerilmeContent() {
       {/* 1. Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#E4E0F0]">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900">
               Kitab Verilməsi (İstiqraz)
             </h1>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-violet-50 border border-violet-200/60 text-violet-800 text-xs font-bold">
@@ -505,7 +505,7 @@ function VerilmeContent() {
                 {/* Inline approval prompt if reader status is pending - Requirement 4 */}
                 {isReaderPending(selectedReader.status) && (
                   <div className="p-3 rounded-xl bg-amber-50 border border-amber-200/90 text-amber-900 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-in fade-in">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
                       <span className="font-semibold text-[11px] sm:text-xs">
                         Bu oxucu hələ təsdiqlənməyib. Təsdiqləyib kitab verilsin?
@@ -852,7 +852,7 @@ function VerilmeContent() {
               {durationMode === "days" && (
                 <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/70 space-y-2 animate-in fade-in duration-150">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <label className="text-[11px] font-semibold text-slate-700 whitespace-nowrap">
                         Gün sayı daxil edin:
                       </label>
@@ -891,7 +891,7 @@ function VerilmeContent() {
               {durationMode === "months" && (
                 <div className="p-3 bg-slate-50/80 rounded-xl border border-slate-200/70 space-y-2 animate-in fade-in duration-150">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <label className="text-[11px] font-semibold text-slate-700 whitespace-nowrap">
                         Ay sayı daxil edin:
                       </label>
@@ -1043,7 +1043,7 @@ function VerilmeContent() {
               Fonddan oxuculara verilmiş aktiv nüsxələr və qeydə alınmış təhsil/vəzifə məlumatları
             </p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-violet-50 text-violet-800 border border-violet-200/60">
               {activeLoansList.length} aktiv nüsxə
             </span>

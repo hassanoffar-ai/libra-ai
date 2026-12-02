@@ -32,26 +32,26 @@ export function Topbar({ onToggleMobileSidebar }: TopbarProps) {
   const userEmail = profile?.email || user?.email || (role === "admin" ? "admin@ldptm.edu.az" : "");
 
   return (
-    <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-4 sm:px-6 flex items-center justify-between gap-4">
+    <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4">
       {/* Left side: Mobile Toggle + Global Search */}
-      <div className="flex items-center gap-3 flex-1 max-w-xl">
+      <div className="flex items-center gap-2 sm:gap-3 flex-1 min-w-0 max-w-xl">
         <button
           onClick={onToggleMobileSidebar}
-          className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-[#F7F5FC] transition-colors focus:outline-none"
+          className="lg:hidden p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-[#F7F5FC] transition-colors focus:outline-none flex-shrink-0"
           aria-label="Menyunu aç"
         >
           <Menu className="w-5 h-5" />
         </button>
 
         {/* Global Search Input */}
-        <div className="relative w-full">
-          <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+        <div className="relative w-full min-w-0">
+          <div className="absolute inset-y-0 left-0 pl-3 sm:pl-3.5 flex items-center pointer-events-none text-slate-400">
             <Search className="w-4 h-4" />
           </div>
           <input
             type="text"
-            placeholder="Axtarış: Kitab adı, Oxucu və ya İnventar №..."
-            className="w-full pl-10 pr-12 py-2 text-xs sm:text-sm bg-[#F7F5FC] border border-[#E4E0F0] rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-700 focus:bg-white transition-all shadow-2xs"
+            placeholder="Axtarış: Kitab, Oxucu, İnventar..."
+            className="w-full pl-9 sm:pl-10 pr-3 sm:pr-12 py-2 text-xs sm:text-sm bg-[#F7F5FC] border border-[#E4E0F0] rounded-lg text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-500/20 focus:border-violet-700 focus:bg-white transition-all shadow-2xs"
           />
           <div className="hidden sm:flex absolute inset-y-0 right-0 pr-2.5 items-center pointer-events-none">
             <kbd className="px-1.5 py-0.5 text-[10px] font-semibold text-slate-400 bg-white border border-[#E4E0F0] rounded shadow-2xs">

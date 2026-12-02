@@ -87,7 +87,7 @@ function ReaderLoginForm() {
   return (
     <div className="min-h-screen w-full flex flex-col lg:flex-row bg-[#F7F5FC]">
       {/* LEFT HALF: Institutional Royal Purple Showcase */}
-      <div className="lg:w-1/2 relative bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#4C1D95] text-white flex flex-col justify-between p-8 sm:p-12 lg:p-16 overflow-hidden select-none">
+      <div className="lg:w-1/2 relative bg-gradient-to-br from-[#2E1065] via-[#3B0764] to-[#4C1D95] text-white flex flex-col justify-between p-5 sm:p-10 lg:p-16 overflow-hidden select-none">
         {/* Subtle geometric line art / architectural decorative grid */}
         <div className="absolute inset-0 pointer-events-none opacity-10">
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -105,16 +105,16 @@ function ReaderLoginForm() {
         <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-purple-800/40 rounded-full blur-3xl pointer-events-none" />
 
         {/* Top: Institutional LDPTM Official Logo */}
-        <div className="relative z-10 flex items-center gap-3">
-          <div className="w-12 h-12 rounded-xl bg-white p-1.5 shadow-lg flex items-center justify-center flex-shrink-0">
+        <div className="relative z-10 flex items-center gap-3 min-w-0">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-white p-1.5 shadow-lg flex items-center justify-center flex-shrink-0">
             <img
               src="/ldptm-logo.png"
               alt="Lənkəran Dövlət Peşə Təhsil Mərkəzi"
               className="w-full h-full object-contain"
             />
           </div>
-          <div>
-            <span className="text-sm sm:text-base font-extrabold tracking-tight text-white block">
+          <div className="min-w-0">
+            <span className="text-xs sm:text-base font-extrabold tracking-tight text-white block truncate">
               Lənkəran Dövlət Peşə Təhsil Mərkəzi
             </span>
             <span className="text-[11px] text-[#C4B5FD] font-semibold block">
@@ -124,19 +124,14 @@ function ReaderLoginForm() {
         </div>
 
         {/* Middle: Brand Core Information & LDPTM Building Visual */}
-        <div className="relative z-10 my-8 lg:my-auto max-w-lg">
+        <div className="relative z-10 my-5 sm:my-8 lg:my-auto max-w-lg w-full">
           {/* LDPTM Building Card */}
-          <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl mb-6 group">
+          <div className="relative rounded-2xl overflow-hidden border border-white/20 shadow-2xl mb-5 sm:mb-6 group">
             <img
               src="/ldptm-building.jpg"
               alt="Lənkəran Dövlət Peşə Təhsil Mərkəzi"
-              className="w-full h-44 sm:h-48 object-cover object-center group-hover:scale-105 transition-transform duration-500"
+              className="w-full h-36 sm:h-48 object-cover object-center group-hover:scale-105 transition-transform duration-500"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#2E1065]/90 via-[#2E1065]/30 to-transparent flex items-end p-4">
-              <span className="text-xs font-bold text-white tracking-wide">
-                Lənkəran Dövlət Peşə Təhsil Mərkəzinin Tədris Binası
-              </span>
-            </div>
           </div>
 
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-[#DDD6FE] text-xs font-semibold mb-3 backdrop-blur-xs">
@@ -154,7 +149,7 @@ function ReaderLoginForm() {
           </p>
 
           {/* Quick Stats or Features Pill */}
-          <div className="mt-6 grid grid-cols-2 gap-3 pt-4 border-t border-white/10">
+          <div className="mt-5 sm:mt-6 grid grid-cols-1 xs:grid-cols-2 gap-2.5 sm:gap-3 pt-4 border-t border-white/10">
             <div className="p-3 rounded-lg bg-white/5 border border-white/10">
               <span className="text-xs font-bold text-white block">Elektron Kataloq</span>
               <span className="text-[11px] text-violet-200/70">Kitab fondu üzrə axtarış</span>
@@ -167,24 +162,21 @@ function ReaderLoginForm() {
         </div>
 
         {/* Bottom: Institutional Footer */}
-        <div className="relative z-10 pt-4 border-t border-white/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[11px] text-violet-300/80">
+        <div className="relative z-10 pt-4 border-t border-white/10 flex flex-col xs:flex-row items-start xs:items-center justify-between gap-2 text-[11px] text-violet-300/80">
           <span>Lənkəran Dövlət Peşə Təhsil Mərkəzi</span>
           <span>© 2026 Lənkəran DPTM</span>
         </div>
       </div>
 
       {/* RIGHT HALF: Pure Crisp White Authentication Panel */}
-      <div className="lg:w-1/2 flex items-center justify-center p-6 sm:p-12 lg:p-16 bg-white min-h-[520px]">
+      <div className="lg:w-1/2 flex items-center justify-center p-5 sm:p-10 lg:p-16 bg-white lg:min-h-[520px]">
         <div className="w-full max-w-md">
-          {/* Header & Prominent Welcome Text */}
-          <div className="mb-8">
-            <div className="mb-2 p-2.5 rounded-lg bg-violet-50 border border-violet-100 text-violet-900 text-xs sm:text-sm font-bold">
-              Lənkəran Dövlət Peşə Təhsil Mərkəzinin elektron kitabxanasına xoş gəlmisiniz
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mt-3">
+          {/* Header */}
+          <div className="mb-6 sm:mb-8">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
               Oxucu Girişi
             </h2>
-            <p className="mt-1 text-xs sm:text-sm text-slate-500">
+            <p className="mt-1.5 text-xs sm:text-sm text-slate-500">
               Şəxsi kabinetinizə daxil olaraq kitabları sifariş edin və oxu vəziyyətinizi izləyin.
             </p>
           </div>
@@ -296,17 +288,6 @@ function ReaderLoginForm() {
             >
               <span>Qeydiyyatdan keçin</span>
               <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
-            </Link>
-          </div>
-
-          {/* Admin Switch Link */}
-          <div className="mt-4 pt-3 text-center">
-            <Link
-              href="/admin/login"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-400 hover:text-violet-700 transition-colors"
-            >
-              <ShieldCheck className="w-3.5 h-3.5" />
-              <span>Kitabxanaçı və İdarəetmə Paneli Girişi</span>
             </Link>
           </div>
         </div>

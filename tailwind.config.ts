@@ -7,6 +7,9 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      screens: {
+        xs: "420px",
+      },
       colors: {
         institutional: {
           950: "#2E1065", // Deep Imperial Purple (Sidebar & Nav gradient start)

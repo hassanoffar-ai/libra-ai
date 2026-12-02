@@ -657,7 +657,7 @@ export default function HesabatlarPage() {
         </div>
 
         {/* Action Buttons: Export Word (.doc) & Print / Save PDF */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             onClick={handleExportWord}
             className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-lg bg-violet-50 border border-violet-200 hover:bg-violet-100 text-violet-800 text-xs font-bold shadow-2xs transition-colors cursor-pointer"
@@ -865,7 +865,7 @@ export default function HesabatlarPage() {
         </div>
 
         {/* Interactive Books Table */}
-        <div className="bg-white rounded-xl border border-[#E4E0F0] border-t-2 border-violet-800 p-5 sm:p-6 shadow-xs space-y-4">
+        <div className="bg-white rounded-xl border border-[#E4E0F0] border-t-2 border-violet-800 p-4 sm:p-6 shadow-xs space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E4E0F0]">
             <div>
               <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
@@ -878,22 +878,22 @@ export default function HesabatlarPage() {
             </div>
 
             {/* Search & Category Filter */}
-            <div className="flex flex-wrap items-center gap-2.5">
-              <div className="relative">
+            <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
+              <div className="relative flex-1 sm:flex-initial w-full sm:w-auto">
                 <Search className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="text"
                   value={bookSearchQuery}
                   onChange={(e) => setBookSearchQuery(e.target.value)}
                   placeholder="Kitab, müəllif və ya inventar axtar..."
-                  className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E4E0F0] bg-[#F7F5FC] focus:bg-white focus:outline-none focus:border-violet-700 focus:ring-1 focus:ring-violet-500/20 w-56 sm:w-64"
+                  className="pl-8 pr-3 py-1.5 text-xs rounded-lg border border-[#E4E0F0] bg-[#F7F5FC] focus:bg-white focus:outline-none focus:border-violet-700 focus:ring-1 focus:ring-violet-500/20 w-full sm:w-64"
                 />
               </div>
 
               <select
                 value={selectedBookCategory}
                 onChange={(e) => setSelectedBookCategory(e.target.value)}
-                className="px-3 py-1.5 text-xs rounded-lg border border-[#E4E0F0] bg-[#F7F5FC] focus:bg-white focus:outline-none focus:border-violet-700 focus:ring-1 focus:ring-violet-500/20 text-slate-700"
+                className="w-full sm:w-auto px-3 py-1.5 text-xs rounded-lg border border-[#E4E0F0] bg-[#F7F5FC] focus:bg-white focus:outline-none focus:border-violet-700 focus:ring-1 focus:ring-violet-500/20 text-slate-700"
               >
                 <option value="all">Bütün Bölmələr</option>
                 {categoriesList.map((c) => (

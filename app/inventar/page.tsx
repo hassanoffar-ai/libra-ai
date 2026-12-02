@@ -200,8 +200,8 @@ export default function InventarPage() {
       {/* 1. Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#E4E0F0]">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900">
               İnventarlaşdırma və Rəf Yoxlanışı
             </h1>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-violet-50 border border-violet-200/60 text-violet-800 text-xs font-bold">
@@ -260,7 +260,7 @@ export default function InventarPage() {
         </div>
 
         {/* Central Search Form */}
-        <form onSubmit={handleScanSubmit} className="max-w-xl flex items-center gap-2">
+        <form onSubmit={handleScanSubmit} className="max-w-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
           <div className="relative flex-1">
             <input
               ref={inputRef}
@@ -268,7 +268,7 @@ export default function InventarPage() {
               value={scanInput}
               onChange={(e) => setScanInput(e.target.value)}
               placeholder=""
-              className="w-full pl-4 pr-10 py-3.5 text-sm sm:text-base bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:bg-white/20 transition-all font-mono font-bold"
+              className="w-full pl-4 pr-10 py-3 sm:py-3.5 text-sm sm:text-base bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:bg-white/20 transition-all font-mono font-bold"
             />
             {scanInput && (
               <button
@@ -283,7 +283,7 @@ export default function InventarPage() {
 
           <button
             type="submit"
-            className="px-5 py-3.5 bg-violet-700 hover:bg-violet-800 active:bg-violet-900 text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-all flex items-center gap-2 flex-shrink-0 cursor-pointer"
+            className="px-5 py-3 sm:py-3.5 bg-violet-700 hover:bg-violet-800 active:bg-violet-900 text-white font-bold text-xs sm:text-sm rounded-lg shadow-sm transition-all flex items-center justify-center gap-2 flex-shrink-0 cursor-pointer"
           >
             <Search className="w-4 h-4" />
             <span>Axtar / Yoxla</span>
@@ -301,7 +301,7 @@ export default function InventarPage() {
                 : "bg-rose-500/20 border border-rose-400/40 text-rose-200"
             }`}
           >
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {scanFeedback.type === "success" ? (
                 <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
               ) : (
@@ -408,14 +408,14 @@ export default function InventarPage() {
 
             {/* Inline Shelf Location Editor */}
             {isChangingShelf && (
-              <div className="p-3.5 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 text-xs animate-in fade-in">
+              <div className="p-3.5 rounded-xl bg-white/10 border border-white/20 flex flex-wrap items-center gap-2 text-xs animate-in fade-in">
                 <MapPin className="w-4 h-4 text-violet-300 flex-shrink-0" />
                 <input
                   type="text"
                   value={newShelfLocation}
                   onChange={(e) => setNewShelfLocation(e.target.value)}
                   placeholder=""
-                  className="flex-1 px-3 py-1.5 bg-white/20 border border-white/30 rounded-lg text-white focus:outline-none focus:ring-1 focus:ring-violet-400 placeholder-slate-400 text-xs"
+                  className="flex-1 min-w-[160px] px-3 py-1.5 bg-white/20 border border-white/30 rounded-lg text-white focus:outline-none focus:ring-1 focus:ring-violet-400 placeholder-slate-400 text-xs"
                 />
                 <button
                   type="button"
@@ -429,7 +429,7 @@ export default function InventarPage() {
 
             {/* Inline Condition Editor */}
             {isChangingCondition && (
-              <div className="p-3.5 rounded-xl bg-white/10 border border-white/20 flex items-center gap-2 text-xs animate-in fade-in">
+              <div className="p-3.5 rounded-xl bg-white/10 border border-white/20 flex flex-wrap items-center gap-2 text-xs animate-in fade-in">
                 <span className="text-slate-300 font-medium">Yeni vəziyyət:</span>
                 <select
                   value={newCondition}
@@ -468,7 +468,7 @@ export default function InventarPage() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               {/* Shelf location filter */}
               <select
                 value={selectedShelf}

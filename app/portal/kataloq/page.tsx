@@ -95,16 +95,16 @@ function ReaderCatalogContent() {
   return (
     <div className="min-h-screen bg-[#F7F5FC] flex flex-col selection:bg-violet-700 selection:text-white">
       {/* Header - Reader Portal Top Navigation (NO Admin sidebar) */}
-      <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-4 sm:px-8 flex items-center justify-between">
-        <div className="flex items-center gap-3">
+      <header className="sticky top-0 z-30 h-16 bg-white/95 backdrop-blur-md border-b border-[#E4E0F0] px-3 sm:px-8 flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 sm:gap-3 min-w-0">
           <Link
             href="/portal"
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors flex-shrink-0"
             title="Şəxsi kabinetə qayıt"
           >
             <ArrowLeft className="w-5 h-5" />
           </Link>
-          <div className="w-9 h-9 rounded-xl bg-white p-1 border border-violet-200 shadow-xs flex items-center justify-center overflow-hidden">
+          <div className="w-9 h-9 rounded-xl bg-white p-1 border border-violet-200 shadow-xs flex items-center justify-center overflow-hidden flex-shrink-0">
             <Image
               src="/ldptm-logo.png"
               alt="LDPTM Logo"
@@ -114,17 +114,17 @@ function ReaderCatalogContent() {
               priority
             />
           </div>
-          <div>
-            <span className="text-base font-bold text-slate-900 leading-none block">
+          <div className="min-w-0">
+            <span className="text-sm sm:text-base font-bold text-slate-900 leading-none block truncate">
               LDPTM elektron kitabxanası
             </span>
-            <span className="text-[11px] text-slate-500 leading-tight">
+            <span className="text-[10px] sm:text-[11px] text-slate-500 leading-tight block truncate">
               Lənkəran Dövlət Peşə Təhsil Mərkəzi
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
           <div className="hidden sm:flex flex-col text-right">
             <span className="text-xs font-bold text-slate-800">
               {reader.firstName} {reader.lastName}
@@ -315,7 +315,7 @@ function ReaderCatalogContent() {
             onClick={() => setSelectedBook(null)}
           >
             <div
-              className="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl border border-slate-100 space-y-4 animate-in zoom-in-95 duration-200"
+              className="bg-white rounded-3xl max-w-lg w-full p-4 sm:p-7 shadow-2xl border border-slate-100 space-y-4 animate-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               <div className="flex items-start justify-between gap-3">

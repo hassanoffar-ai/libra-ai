@@ -7,11 +7,13 @@
   --main-bg: #F7F5FC;
 }
 
+html,
 body {
   background-color: var(--main-bg);
   color: #1E1B4B;
   margin: 0;
   padding: 0;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

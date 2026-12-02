@@ -109,8 +109,8 @@ export default function QaytarilmaPage() {
       {/* 1. Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-2 border-b border-[#E4E0F0]">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-3xl font-black tracking-tight text-slate-900">
               Kitab Qaytarılması
             </h1>
             <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-violet-50 border border-violet-200/60 text-violet-800 text-xs font-bold">
@@ -366,7 +366,7 @@ export default function QaytarilmaPage() {
             onClick={() => setReturningLoan(null)}
           />
 
-          <div className="relative w-full max-w-md bg-white rounded-xl border border-[#E4E0F0] shadow-2xl p-6 z-10 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-md bg-white rounded-xl border border-[#E4E0F0] shadow-2xl p-5 sm:p-6 z-10 animate-in fade-in zoom-in-95 duration-200 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-[#E4E0F0] mb-4">
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-violet-50 text-violet-700 border border-violet-200/70 flex items-center justify-center">

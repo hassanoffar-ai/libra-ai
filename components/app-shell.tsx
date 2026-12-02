@@ -18,8 +18,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname === "/" ||
     pathname === "/register" ||
     pathname === "/admin" ||
-    pathname === "/admin/login" ||
-    pathname?.startsWith("/admin/") ||
     pathname === "/portal" ||
     pathname?.startsWith("/portal/") ||
     pathname === "/reader" ||
@@ -60,7 +58,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="min-h-screen bg-[#F7F5FC] flex text-slate-900 antialiased print:bg-white print:min-h-0">
+    <div className="min-h-screen bg-[#F7F5FC] flex text-slate-900 antialiased overflow-x-hidden print:bg-white print:min-h-0 print:overflow-visible">
       {/* Sidebar Navigation */}
       <div className="print:hidden">
         <Sidebar
@@ -83,7 +81,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
 
         {/* Page Main Content */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto print:p-0 print:max-w-none print:w-full">
+        <main className="flex-1 p-3 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto print:p-0 print:max-w-none print:w-full">
           {children}
         </main>
       </div>
